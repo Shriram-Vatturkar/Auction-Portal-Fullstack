@@ -41,8 +41,12 @@ const RegisterPage = () => {
         }
       })
       .catch(error => {
-        setVariant('danger')
-        setMessage(`Registration failed ! ${error.response.data.message}`)
+        const msg =
+          (error && error.response && error.response.data && error.response.data.message) ||
+          (error && error.message) ||
+          'Unexpected error';
+        setVariant('danger');
+        setMessage(`Registration failed ! ${msg}`);
       })
   }
   return (

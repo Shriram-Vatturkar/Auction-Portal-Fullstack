@@ -1,5 +1,5 @@
 import '../styles/Form.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useUserContext } from '../context/UserContext'
 import { Link } from 'react-router-dom'
@@ -13,10 +13,12 @@ const LoginPage = () => {
   const [message, setMessage] = useState('')
   const location = useLocation()
   const emailRegistered = location?.state?.emailRegistered;
-
-  if (emailRegistered) {
-    setEmail(emailRegistered)
-  }
+  useEffect(() => {
+    if (emailRegistered) {
+      setEmail(emailRegistered);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [emailRegistered]);
 
   const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value)
@@ -50,8 +52,12 @@ const LoginPage = () => {
       })
       .catch(error => {
         console.log(error);
-        setVariant('danger')
-        setMessage(`Login failed ! ${error.response.data.message}`)
+        const msg =
+          (error && error.response && error.response.data && error.response.data.message) ||
+          (error && error.message) ||
+          'Unexpected error';
+        setVariant('danger');
+        setMessage(`Login failed ! ${msg}`);
       })
   }
 
