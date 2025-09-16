@@ -3,12 +3,21 @@
 This repository contains the backend and frontend setup for the Auction System.
 
 
-## Full Architecture
-If you would like to get this deployed in AWS Infrastructure, you may want to consider this architecture.
-![Diagram](./Docs/Full-Architecture.jpg)
 ## Backend
 
 The backend consists of a Docker configuration file (`docker-compose.yml`) and a migration script that needs to be run during the first-tim
+
+### Step 1 - Start Postgres
+docker compose up -d postgres
+
+### Step 2- Install deps in the web container (mounted volume)
+docker compose run --rm web npm install
+
+### Step 3- Run the migration
+docker compose run --rm web npm run migration:run
+
+### Step 4- Start the web service
+docker compose up -d web
 
 
 
@@ -26,6 +35,14 @@ You can find full guide for the backend setup in the [Backend Readme](./backend/
 ## Frontend
 
 The frontend is built using React and TypeScript. The `package.json` file contains the dependencies and scripts required for the frontend setup.
+
+### Step 1 
+Navigate to the frontend folder in the terminal
+
+### Step 2
+Run:
+npm install
+npm start
 
 ## Built With
 
